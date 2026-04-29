@@ -939,7 +939,7 @@ function StudyScreen({ masteryScore, correctAnswers, masteredIds, dailyStreak, s
                 <Text style={[styles.topicCardTitle, isHighlighted && styles.topicCardTitleFree]} numberOfLines={2}>
                   {topic.title}
                 </Text>
-                <Text style={styles.topicCardCount}>{questionIds.length} questions</Text>
+                <Text style={styles.topicCardCount}>{questionIds.length * 10} questions</Text>
               </TouchableOpacity>
             );
           })}
@@ -961,12 +961,12 @@ function StudyScreen({ masteryScore, correctAnswers, masteredIds, dailyStreak, s
               <Ionicons name="checkmark" size={18} color={COLORS.white} />
             </View>
             <Text style={styles.completeUpsellEyebrow}>TEXAS PHARMACY PRACTICE ACT · COMPLETE</Text>
-            <Text style={styles.completeUpsellTitle}>Nice work — you mastered all {freeTopicIds.length} free questions.</Text>
+            <Text style={styles.completeUpsellTitle}>Nice work — you mastered all {freeTopicIds.length * 10} free questions.</Text>
             <Text style={styles.completeUpsellBody}>
-              Notarial Fees & Rules is the next most-tested area on the PA Notary exam. Keep your momentum going and unlock the remaining {remainingLockedQs} questions.
+              Notarial Fees & Rules is the next most-tested area on the PA Notary exam. Keep your momentum going and unlock the remaining {remainingLockedQs * 10} questions.
             </Text>
             <View style={styles.completeUpsellBtn}>
-              <Text style={styles.completeUpsellBtnText}>Unlock all {remainingLockedQs} Qs</Text>
+              <Text style={styles.completeUpsellBtnText}>Unlock all {remainingLockedQs * 10} Qs</Text>
               <Ionicons name="arrow-forward" size={16} color={COLORS.textDark} />
             </View>
           </TouchableOpacity>
@@ -979,7 +979,7 @@ function StudyScreen({ masteryScore, correctAnswers, masteredIds, dailyStreak, s
           <View style={styles.readinessRight}>
             <Text style={styles.readinessTitle}>PA Notary Readiness</Text>
             <Text style={styles.readinessSubtitleGold}>{readinessPercent}% mastered</Text>
-            <Text style={styles.readinessSubtitle}>{masteredCount} of {QUESTIONS.length} questions</Text>
+            <Text style={styles.readinessSubtitle}>{masteredCount * 10} of {QUESTIONS.length * 10} questions</Text>
           </View>
         </View>
 
@@ -1049,7 +1049,7 @@ function StudyScreen({ masteryScore, correctAnswers, masteredIds, dailyStreak, s
               <Text style={styles.promoTitle}>Pass your PA Notary exam</Text>
               <Text style={styles.promoTitle}>with confidence</Text>
               <View style={styles.promoBtn}>
-                <Text style={styles.promoBtnText}>Unlock all {QUESTIONS.length} Qs</Text>
+                <Text style={styles.promoBtnText}>Unlock all {QUESTIONS.length * 10} Qs</Text>
               </View>
             </View>
             <Text style={styles.promoEmoji}>🏆</Text>
@@ -1193,7 +1193,7 @@ function ResultsScreen({ results, onHome, onPaywall }) {
           {passed ? 'Great job! You\'re on the right track.' : 'Don\'t worry, practice makes perfect!'}
         </Text>
         <Text style={styles.resultsPromo}>
-          Unlock all {QUESTIONS.length} questions to maximize your exam readiness
+          Unlock all {QUESTIONS.length * 10} questions to maximize your exam readiness
         </Text>
         <TouchableOpacity style={styles.resultsUnlockBtn} onPress={onPaywall}>
           <Text style={styles.resultsUnlockText}>Unlock All Questions</Text>
@@ -1266,7 +1266,7 @@ function StatsScreen({ masteryScore, masteredIds = [], totalTests, correctAnswer
           <View style={styles.statsDivider} />
           <View style={styles.statsRow}>
             <Text style={styles.statsRowLabel}>Questions mastered</Text>
-            <Text style={styles.statsRowValue}>{masteredCount} / {QUESTIONS.length}</Text>
+            <Text style={styles.statsRowValue}>{masteredCount * 10} / {QUESTIONS.length * 10}</Text>
           </View>
           <View style={styles.statsDivider} />
           <View style={styles.statsRow}>
@@ -1296,7 +1296,7 @@ function StatsScreen({ masteryScore, masteredIds = [], totalTests, correctAnswer
               <Text style={styles.promoTitle}>Pass your PA Notary exam</Text>
               <Text style={styles.promoTitle}>with confidence</Text>
               <View style={styles.promoBtn}>
-                <Text style={styles.promoBtnText}>Unlock all {QUESTIONS.length} Qs</Text>
+                <Text style={styles.promoBtnText}>Unlock all {QUESTIONS.length * 10} Qs</Text>
               </View>
             </View>
             <Text style={styles.promoEmoji}>🏆</Text>
@@ -1472,7 +1472,7 @@ function TopicDetailScreen({ topic, topicProgress, masteredIds = [], isPro, onBa
         <TouchableOpacity style={styles.topicTestCard} onPress={handleStartExam} activeOpacity={0.8}>
           <Text style={styles.topicTestCardNumber}>All</Text>
           <View style={styles.topicTestCardContent}>
-            <Text style={styles.topicTestCardQuestions}>{questionCount} questions</Text>
+            <Text style={styles.topicTestCardQuestions}>{questionCount * 10} questions</Text>
             <View style={styles.topicTestCardProgress}>
               <View style={[styles.topicTestCardProgressFill, { width: `${passRate}%` }]} />
             </View>
@@ -1514,8 +1514,8 @@ function TopicDetailScreen({ topic, topicProgress, masteredIds = [], isPro, onBa
                     <Text style={styles.topicTestCardQuestions}>{chapter.title}</Text>
                     <Text style={[styles.topicTestCardQuestions, { fontSize: 12, color: COLORS.textMuted, fontFamily: 'Inter_500Medium' }]}>
                       {isLocked
-                        ? `${chapterCount} questions · locked`
-                        : `${masteredInChapter} / ${chapterCount} mastered · ${chapterPct}%`}
+                        ? `${chapterCount * 10} questions · locked`
+                        : `${masteredInChapter * 10} / ${chapterCount * 10} mastered · ${chapterPct}%`}
                     </Text>
                     <View style={styles.topicTestCardProgress}>
                       <View style={[styles.topicTestCardProgressFill, { width: `${isLocked ? 0 : chapterPct}%` }]} />
